@@ -1,0 +1,16 @@
+build/
+out/
+cmake-build-*/
+compile_commands.json
+
+.vs/
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.user
+*.suo
+
+*.log
+imgui.ini
+*.rdc
+*.tracy
