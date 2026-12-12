@@ -13,6 +13,11 @@
       "cacheVariables": {
         "CMAKE_C_COMPILER": "cl.exe",
         "CMAKE_CXX_COMPILER": "cl.exe"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "enableClangTidyCodeAnalysis": true
+        }
       }
     },
     {
@@ -43,6 +48,15 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "MOON_ENABLE_ASAN": "ON"
+      }
+    },
+    {
+      "name": "x64-debug-tidy",
+      "displayName": "x64 Debug Tidy",
+      "inherits": "x64-debug",
+      "cacheVariables": {
+        "CMAKE_DISABLE_PRECOMPILE_HEADERS": "ON",
+        "MOON_ENABLE_CLANG_TIDY": "ON"
       }
     }
   ]

@@ -2,5 +2,5 @@
 
 int main()
 {
-	moon::printHello();
+    moon::printHello();
 }
