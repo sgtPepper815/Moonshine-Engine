@@ -17,3 +17,5 @@ target_compile_definitions(MoonEngine
 )
 
 target_precompile_headers(MoonEngine PRIVATE src/pch.h)
+
+MOON_SET_WARNINGS(MoonEngine)

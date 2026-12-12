@@ -12,5 +12,9 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
 option(MOON_DIST "Distribution-Build" OFF)
 
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+include(CompilerWarnings)
+include(Sanitizers)
+
 add_subdirectory(engine)
 add_subdirectory(sandbox)
