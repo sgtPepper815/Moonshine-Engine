@@ -59,5 +59,18 @@
         "MOON_ENABLE_CLANG_TIDY": "ON"
       }
     }
+  ],
+  "testPresets": [
+    {
+      "name": "x64-debug",
+      "configurePreset": "x64-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "x64-debug-asan",
+      "configurePreset": "x64-debug-asan",
+      "output": { "outputOnFailure": true }
+    }
   ]
+
 }

@@ -16,5 +16,12 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 include(CompilerWarnings)
 include(Sanitizers)
 
+option(MOON_BUILD_TESTS "Unit-Tests" ON)
+enable_testing()
+add_subdirectory(thirdparty)
+if(MOON_BUILD_TESTS)
+	add_subdirectory(tests)
+endif()
+
 add_subdirectory(engine)
 add_subdirectory(sandbox)
