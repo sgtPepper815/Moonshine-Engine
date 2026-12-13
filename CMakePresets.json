@@ -58,6 +58,47 @@
         "CMAKE_DISABLE_PRECOMPILE_HEADERS": "ON",
         "MOON_ENABLE_CLANG_TIDY": "ON"
       }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-gcc",
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "linux-clang",
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "linux-clang-asan",
+      "inherits": "linux-clang",
+      "cacheVariables": { "MOON_ENABLE_ASAN": "ON" }
+    },
+    {
+      "name": "linux-clang-tidy",
+      "inherits": "linux-clang",
+      "cacheVariables": {
+        "MOON_ENABLE_CLANG_TIDY": "ON",
+        "CMAKE_DISABLE_PRECOMPILE_HEADERS": "ON"
+      }
     }
   ],
   "testPresets": [
