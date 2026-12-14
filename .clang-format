@@ -17,4 +17,6 @@ ReferenceAlignment: Left
 SortIncludes: CaseInsensitive
 IncludeBlocks: Regroup
 
+IndentPPDirectives: BeforeHash
+
 FixNamespaceComments: true

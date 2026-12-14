@@ -1,9 +1,15 @@
 #pragma once
+#include <moon/Core.h>
 
 namespace moon
 {
-	struct Version	{int major, minor, patch;};
-	Version getVersion();
-	const char* getBuildConfig();
-	void printHello();
-}
+struct Version
+{
+    u32 major, minor, patch;
+};
+Version getVersion();
+const char* getBuildConfig();
+void printHello();
+const char* getPlatformName();
+const char* getCompilerName();
+} // namespace moon

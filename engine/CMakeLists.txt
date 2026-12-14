@@ -1,4 +1,4 @@
-add_library(MoonEngine STATIC src/Engine.cpp include/moon/Engine.h)
+add_library(MoonEngine STATIC src/Engine.cpp include/moon/Engine.h "include/moon/Core.h")
 
 add_library(moon::engine ALIAS MoonEngine)
 
