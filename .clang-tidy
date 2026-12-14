@@ -7,7 +7,8 @@ Checks: >
   -bugprone-easily-swappable-parameters,
   -modernize-use-trailing-return-type,
   -modernize-use-nodiscard,
-  -modernize-avoid-c-arrays
+  -modernize-avoid-c-arrays,
+  -modernize-macro-to-enum
 
 HeaderFilterRegex: '.*(engine|sandbox)[\\/].*'
 
