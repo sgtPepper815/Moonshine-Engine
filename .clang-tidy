@@ -8,7 +8,8 @@ Checks: >
   -modernize-use-trailing-return-type,
   -modernize-use-nodiscard,
   -modernize-avoid-c-arrays,
-  -modernize-macro-to-enum
+  -modernize-macro-to-enum,
+  -modernize-loop-convert
 
 HeaderFilterRegex: '.*(engine|sandbox)[\\/].*'
 
