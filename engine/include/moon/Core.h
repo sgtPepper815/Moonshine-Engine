@@ -34,6 +34,18 @@
 //? export
 #define MOON_API
 
+//? assert
+#if defined(MOON_PLATFORM_WINDOWS)
+    #define MOON_DEBUG_BREAK() __debugbreak()
+#elif defined(MOON_PLATFORM_LINUX)
+    #include <csignal>
+    #define MOON_DEBUG_BREAK() std::raise(SIGTRAP)
+#endif
+
+#if !defined(MOON_DIST)
+    #define MOON_ENABLE_ASSERTS 1
+#endif
+
 namespace moon
 {
 

@@ -1,4 +1,10 @@
-add_library(MoonEngine STATIC src/Engine.cpp include/moon/Engine.h "include/moon/Core.h")
+add_library(MoonEngine STATIC 
+    src/Engine.cpp 
+    src/Assert.cpp 
+    include/moon/Engine.h 
+    include/moon/Core.h
+    include/moon/Assert.h
+)
 
 add_library(moon::engine ALIAS MoonEngine)
 
@@ -18,4 +24,4 @@ target_compile_definitions(MoonEngine
 
 target_precompile_headers(MoonEngine PRIVATE src/pch.h)
 
-MOON_SET_WARNINGS(MoonEngine)
+moon_set_warnings(MoonEngine)
