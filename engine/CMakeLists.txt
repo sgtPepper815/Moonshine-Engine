@@ -8,7 +8,9 @@ add_library(MoonEngine STATIC
     include/moon/Math.h 
     include/moon/math/vector.h 
     include/moon/math/matrix.h
- "include/moon/math/operations.h" "include/moon/math/transformation.h")
+    include/moon/math/operation.h 
+    include/moon/math/transformation.h
+)
 
 add_library(moon::engine ALIAS MoonEngine)
 

@@ -1,8 +1,9 @@
 #ifndef MATRIX_H
 #define MATRIX_H
 
-#include <initializer_list>
 #include "vector.h"
+
+#include <initializer_list>
 
 namespace moon::math
 {
@@ -37,7 +38,8 @@ template <size_t M, size_t N, typename T> struct Matrix
             elements[cols][rows++] = *begin;
             if (rows >= M)
             {
-                cols++;;
+                cols++;
+                ;
                 rows = 0;
             }
         }
