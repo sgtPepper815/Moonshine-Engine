@@ -95,7 +95,7 @@ template <typename T> struct Vec<2, T>
 
     Vec(T value)
     {
-        for (size_t i : {0, 1})
+        for (size_t i = 0; i < 2; ++i)
         {
             elements[i] = value;
         }
@@ -177,7 +177,7 @@ template <typename T> struct Vec<3, T>
 
     Vec(T value)
     {
-        for (size_t i : {0, 1, 2})
+        for (size_t i = 0; i < 3; ++i)
         {
             elements[i] = value;
         }
@@ -288,7 +288,7 @@ template <typename T> struct Vec<4, T>
 
     Vec(T value)
     {
-        for (size_t i : {0, 1, 2, 3})
+        for (size_t i = 0; i < 4; ++i)
         {
             elements[i] = value;
         }
