@@ -1,5 +1,5 @@
-#ifndef MATH_H
-#define MATH_H
+#ifndef MOON_MATH_H
+#define MOON_MATH_H
 
 #include <moon/math/vector.h>
 #include <moon/math/matrix.h>

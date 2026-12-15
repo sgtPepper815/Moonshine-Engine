@@ -1,5 +1,5 @@
-#ifndef OPERATION_H
-#define OPERATION_H
+#ifndef MOON_MATH_OPERATION_H
+#define MOON_MATH_OPERATION_H
 
 //? vector operations
 

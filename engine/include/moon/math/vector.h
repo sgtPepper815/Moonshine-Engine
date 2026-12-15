@@ -1,10 +1,20 @@
-#ifndef VECTOR_H
-#define VECTOR_H
-#pragma warning(push)
-#pragma warning(disable : 4201)
+#ifndef MOON_MATH_VECTOR_H
+#define MOON_MATH_VECTOR_H
 #include <initializer_list>
 #include <moon/Assert.h>
 #include <moon/Core.h>
+
+#if defined(MOON_COMPILER_CLANG)
+    #pragma clang diagnostic push
+    #pragma clang diagnostic ignored "-Wgnu-anonymous-struct"
+    #pragma clang diagnostic ignored "-Wnested-anon-types"
+#elif defined(MOON_COMPILER_MSVC)
+    #pragma warning(push)
+    #pragma warning(disable : 4201)
+#elif defined(MOON_COMPILER_GCC)
+    #pragma GCC diagnostic push
+    #pragma GCC diagnostic ignored "-Wpedantic"
+#endif
 
 namespace moon::math
 {
@@ -307,7 +317,7 @@ template <typename T> struct Vec<4, T>
         elements[0] = xy.x;
         elements[1] = xy.y;
         elements[2] = zw.x;
-        elements[2] = zw.y;
+        elements[3] = zw.y;
     }
 
     Vec(const Vec<3, T>& xyz, T w)
@@ -337,5 +347,11 @@ using Vec3i = Vec<3, int>;
 using Vec4f = Vec<4, float>;
 
 } // namespace moon::math
-#pragma warning(pop)
+#if defined(MOON_COMPILER_CLANG)
+    #pragma clang diagnostic pop
+#elif defined(MOON_COMPILER_MSVC)
+    #pragma warning(pop)
+#elif defined(MOON_COMPILER_GCC)
+    #pragma GCC diagnostic pop
+#endif
 #endif

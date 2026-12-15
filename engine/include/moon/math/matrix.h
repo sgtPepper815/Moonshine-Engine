@@ -1,7 +1,7 @@
-#ifndef MATRIX_H
-#define MATRIX_H
+#ifndef MOON_MATH_MATRIX_H
+#define MOON_MATH_MATRIX_H
 
-#include "vector.h"
+#include <moon/math/vector.h>
 
 #include <initializer_list>
 
@@ -24,11 +24,12 @@ template <size_t M, size_t N, typename T> struct Matrix
         {
             for (size_t r = 0; r < M; r++)
             {
-                elements[c][r] = (c == r) ? 1.0f : 0.0f;
+                elements[c][r] = (c == r) ? T(1) : T(0);
             }
         }
     }
 
+    // column wise - like opengl
     Matrix(std::initializer_list<T> args)
     {
         MOON_ASSERT(args.size() <= N * M, "Index out of range!");
@@ -46,6 +47,12 @@ template <size_t M, size_t N, typename T> struct Matrix
     }
 
     Vec<M, T>& operator[](const size_t colIndex)
+    {
+        MOON_ASSERT(colIndex >= 0 && colIndex < N, "Column index out of range!");
+        return column[colIndex];
+    }
+
+    const Vec<M, T>& operator[](const size_t colIndex) const
     {
         MOON_ASSERT(colIndex >= 0 && colIndex < N, "Column index out of range!");
         return column[colIndex];
