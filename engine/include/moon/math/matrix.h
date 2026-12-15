@@ -1,0 +1,55 @@
+#ifndef MATRIX_H
+#define MATRIX_H
+
+#include <initializer_list>
+#include "vector.h"
+
+namespace moon::math
+{
+template <size_t M, size_t N, typename T> struct Matrix
+{
+    union
+    {
+        T elements[N][M];
+
+        //? per column access
+        Vec<M, T> column[N];
+    };
+
+    //? identity matrix
+    Matrix()
+    {
+        for (size_t c = 0; c < N; c++)
+        {
+            for (size_t r = 0; r < M; r++)
+            {
+                elements[c][r] = (c == r) ? 1.0f : 0.0f;
+            }
+        }
+    }
+
+    Matrix(std::initializer_list<T> args)
+    {
+        MOON_ASSERT(args.size() <= N * M, "Index out of range!");
+        size_t cols = 0, rows = 0;
+        for (auto begin = args.begin(); begin != args.end(); ++begin)
+        {
+            elements[cols][rows++] = *begin;
+            if (rows >= M)
+            {
+                cols++;;
+                rows = 0;
+            }
+        }
+    }
+
+    Vec<M, T>& operator[](const size_t colIndex)
+    {
+        MOON_ASSERT(colIndex >= 0 && colIndex < N, "Column index out of range!");
+        return column[colIndex];
+    }
+};
+
+} // namespace moon::math
+
+#endif
