@@ -14,6 +14,7 @@
 #elif defined(MOON_COMPILER_GCC)
     #pragma GCC diagnostic push
     #pragma GCC diagnostic ignored "-Wpedantic"
+    #pragma GCC diagnostic ignored "-Wshadow"
 #endif
 
 namespace moon::math
