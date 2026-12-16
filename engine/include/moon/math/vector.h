@@ -52,13 +52,13 @@ public:
 
     T& operator[](const size_t index)
     {
-        MOON_ASSERT(index >= 0 && index < N, "Index out of range!");
+        MOON_ASSERT(index < N, "Index out of range!");
         return m_elements[index];
     }
 
     const T& operator[](const size_t index) const
     {
-        MOON_ASSERT(index >= 0 && index < N, "Index out of range!");
+        MOON_ASSERT(index < N, "Index out of range!");
         return m_elements[index];
     }
 
@@ -133,13 +133,13 @@ template <typename T> struct Vec<2, T>
 
     T& operator[](const size_t index)
     {
-        MOON_ASSERT(index >= 0 && index < 2, "Index out of range!");
+        MOON_ASSERT(index < 2, "Index out of range!");
         return elements[index];
     }
 
     const T& operator[](const size_t index) const
     {
-        MOON_ASSERT(index >= 0 && index < 2, "Index out of range!");
+        MOON_ASSERT(index < 2, "Index out of range!");
         return elements[index];
     }
 };
@@ -244,13 +244,13 @@ template <typename T> struct Vec<3, T>
 
     T& operator[](const size_t index)
     {
-        MOON_ASSERT(index >= 0 && index < 3, "Index out of range!");
+        MOON_ASSERT(index < 3, "Index out of range!");
         return elements[index];
     }
 
     const T& operator[](const size_t index) const
     {
-        MOON_ASSERT(index >= 0 && index < 3, "Index out of range!");
+        MOON_ASSERT(index < 3, "Index out of range!");
         return elements[index];
     }
 };
@@ -364,13 +364,13 @@ template <typename T> struct Vec<4, T>
 
     T& operator[](const size_t index)
     {
-        MOON_ASSERT(index >= 0 && index < 4, "Index out of range!");
+        MOON_ASSERT(index < 4, "Index out of range!");
         return elements[index];
     }
 
     const T& operator[](const size_t index) const
     {
-        MOON_ASSERT(index >= 0 && index < 4, "Index out of range!");
+        MOON_ASSERT(index < 4, "Index out of range!");
         return elements[index];
     }
 };
