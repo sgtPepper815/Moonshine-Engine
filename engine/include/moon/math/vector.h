@@ -34,6 +34,12 @@ public:
             ;
     }
 
+    constexpr T* begin() { return m_elements; }
+    constexpr T* end() { return m_elements + 3; }
+
+    constexpr const T* begin() const { return m_elements; }
+    constexpr const T* end() const { return m_elements + 3; }
+
     Vec(std::initializer_list<T> args)
     {
         MOON_ASSERT(args.size() <= N, "Too many arguments!");
@@ -66,21 +72,21 @@ template <typename T> struct Vec<2, T>
     {
         T elements[2];
 
-        // position
+        //? position
         struct
         {
             T x;
             T y;
         };
 
-        // texture coordinate
+        //? texture coordinate
         struct
         {
             T u;
             T v;
         };
 
-        // texture coordinate
+        //? texture coordinate
         struct
         {
             T s;
@@ -101,6 +107,13 @@ template <typename T> struct Vec<2, T>
             elements[i] = value;
         }
     }
+
+    constexpr T* begin() { return elements; }
+    constexpr T* end() { return elements + 3; }
+
+    constexpr const T* begin() const { return elements; }
+    constexpr const T* end() const { return elements + 3; }
+
 
     Vec(std::initializer_list<T> args)
     {
@@ -137,7 +150,7 @@ template <typename T> struct Vec<3, T>
     {
         T elements[3];
 
-        // position
+        //? position
         struct
         {
             T x;
@@ -145,7 +158,7 @@ template <typename T> struct Vec<3, T>
             T z;
         };
 
-        // color coordinate
+        //? color coordinate
         struct
         {
             T r;
@@ -153,7 +166,7 @@ template <typename T> struct Vec<3, T>
             T b;
         };
 
-        // texture coordinate
+        //? texture coordinate
         struct
         {
             T s;
@@ -170,6 +183,14 @@ template <typename T> struct Vec<3, T>
         };
     };
 
+    //? common used
+    static constexpr Vec<3, T> up()         { return Vec(T(0), T(1), T(0)); }
+    static constexpr Vec<3, T> down()       { return Vec(T(0), T(-1), T(0)); }
+    static constexpr Vec<3, T> left()       { return Vec(T(-1), T(0), T(0)); }
+    static constexpr Vec<3, T> right()      { return Vec(T(1), T(0), T(0)); }
+    static constexpr Vec<3, T> forward()    { return Vec(T(0), T(0), T(-1)); }
+    static constexpr Vec<3, T> back()       { return Vec(T(0), T(0), T(1)); }
+
     Vec()
     {
         for (size_t i = 3; i--; elements[i] = T())
@@ -183,6 +204,12 @@ template <typename T> struct Vec<3, T>
             elements[i] = value;
         }
     }
+
+    constexpr T* begin() { return elements; }
+    constexpr T* end() { return elements + 3; }
+
+    constexpr const T* begin() const { return elements; }
+    constexpr const T* end() const { return elements + 3; }
 
     Vec(std::initializer_list<T> args)
     {
@@ -294,6 +321,12 @@ template <typename T> struct Vec<4, T>
             elements[i] = value;
         }
     }
+
+    constexpr T* begin() { return elements; }
+    constexpr T* end() { return elements + 3; }
+
+    constexpr const T* begin() const { return elements; }
+    constexpr const T* end() const { return elements + 3; }
 
     Vec(std::initializer_list<T> args)
     {
