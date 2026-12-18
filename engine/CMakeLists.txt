@@ -1,6 +1,7 @@
 add_library(MoonEngine STATIC 
     src/Engine.cpp 
     src/Assert.cpp 
+    include/moon/utility/Logger.cpp
 
     include/moon/Engine.h 
     include/moon/Core.h
@@ -10,7 +11,7 @@ add_library(MoonEngine STATIC
     include/moon/math/matrix.h
     include/moon/math/operation.h 
     include/moon/math/transformation.h
-)
+    include/moon/utility/Logger.h )
 
 add_library(moon::engine ALIAS MoonEngine)
 
