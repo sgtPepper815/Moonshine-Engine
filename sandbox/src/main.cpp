@@ -10,8 +10,7 @@ using namespace moon::math;
 
 int main()
 {
-    moon::Log::message("Engine started");
-    moon::Log::message("Texture not found", moon::LOG_LEVEL_WARNING);
+    moon::Log::write(moon::LOG_CATEGORY_CORE, moon::LOG_LEVEL_INFO, "Engine started");
     moon::Log::display(moon::LOG_LEVEL_WARNING);
 
     Vec3f vector = {1.1f, 2.30f, 3.4f};

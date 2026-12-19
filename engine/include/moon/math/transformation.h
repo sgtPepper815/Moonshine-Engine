@@ -1,5 +1,0 @@
-#ifndef MOON_MATH_TRANSFORMATION_H
-#define MOON_MATH_TRANSFORMATION_H
-
-
-#endif

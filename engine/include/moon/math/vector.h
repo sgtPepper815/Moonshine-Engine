@@ -1,391 +1,297 @@
 #ifndef MOON_MATH_VECTOR_H
 #define MOON_MATH_VECTOR_H
-#include <initializer_list>
+
+#include <cmath>
+#include <concepts>
 #include <moon/Assert.h>
 #include <moon/Core.h>
-
-#if defined(MOON_COMPILER_CLANG)
-    #pragma clang diagnostic push
-    #pragma clang diagnostic ignored "-Wgnu-anonymous-struct"
-    #pragma clang diagnostic ignored "-Wnested-anon-types"
-#elif defined(MOON_COMPILER_MSVC)
-    #pragma warning(push)
-    #pragma warning(disable : 4201)
-#elif defined(MOON_COMPILER_GCC)
-    #pragma GCC diagnostic push
-    #pragma GCC diagnostic ignored "-Wpedantic"
-    #pragma GCC diagnostic ignored "-Wshadow"
-#endif
+#include <moon/math/common.h>
+#include <type_traits>
+#include <utility>
 
 namespace moon::math
 {
-template <size_t N, typename T> struct Vec
-{
-public:
-    Vec()
-    {
-        for (size_t i = N; i--; m_elements[i] = T())
-            ;
-    }
 
-    Vec(T value)
-    {
-        for (size_t i = N; i--; m_elements[i] = value)
-            ;
-    }
-
-    constexpr T* begin() { return m_elements; }
-    constexpr T* end() { return m_elements + 3; }
-
-    constexpr const T* begin() const { return m_elements; }
-    constexpr const T* end() const { return m_elements + 3; }
-
-    Vec(std::initializer_list<T> args)
-    {
-        MOON_ASSERT(args.size() <= N, "Too many arguments!");
-        int index = 0;
-        for (auto begin = args.begin(); begin != args.end(); ++begin)
-        {
-            m_elements[index++] = *begin;
-        }
-    }
-
-    T& operator[](const size_t index)
-    {
-        MOON_ASSERT(index < N, "Index out of range!");
-        return m_elements[index];
-    }
-
-    const T& operator[](const size_t index) const
-    {
-        MOON_ASSERT(index < N, "Index out of range!");
-        return m_elements[index];
-    }
-
-private:
-    T m_elements[N];
-};
+template <usize N, typename T> struct Vec;
 
 template <typename T> struct Vec<2, T>
 {
-    union
+    T x{};
+    T y{};
+
+    constexpr Vec() = default;
+    constexpr explicit Vec(T scalar) : x(scalar), y(scalar) {}
+    constexpr Vec(T vx, T vy) : x(vx), y(vy) {}
+
+    constexpr const T& operator[](usize i) const
     {
-        T elements[2];
-
-        //? position
-        struct
-        {
-            T x;
-            T y;
-        };
-
-        //? texture coordinate
-        struct
-        {
-            T u;
-            T v;
-        };
-
-        //? texture coordinate
-        struct
-        {
-            T s;
-            T t;
-        };
-    };
-
-    Vec()
-    {
-        for (size_t i = 2; i--; elements[i] = T())
-            ;
+        MOON_ASSERT(i < 2, "Vec2 index out of range");
+        return i == 0 ? x : y;
     }
 
-    Vec(T value)
-    {
-        for (size_t i = 0; i < 2; ++i)
-        {
-            elements[i] = value;
-        }
-    }
+    constexpr T& operator[](usize i) { return const_cast<T&>(std::as_const(*this)[i]); }
 
-    constexpr T* begin() { return elements; }
-    constexpr T* end() { return elements + 3; }
-
-    constexpr const T* begin() const { return elements; }
-    constexpr const T* end() const { return elements + 3; }
-
-
-    Vec(std::initializer_list<T> args)
-    {
-        MOON_ASSERT(args.size() <= 2, "Too many arguments!");
-        int index = 0;
-        for (auto begin = args.begin(); begin != args.end(); ++begin)
-        {
-            elements[index++] = *begin;
-        }
-    }
-
-    Vec(T x, T y)
-    {
-        elements[0] = x;
-        elements[1] = y;
-    }
-
-    T& operator[](const size_t index)
-    {
-        MOON_ASSERT(index < 2, "Index out of range!");
-        return elements[index];
-    }
-
-    const T& operator[](const size_t index) const
-    {
-        MOON_ASSERT(index < 2, "Index out of range!");
-        return elements[index];
-    }
+    // Pointer to the components, e.g. for glUniform2fv.
+    constexpr T* data() { return &x; }
+    constexpr const T* data() const { return &x; }
 };
 
 template <typename T> struct Vec<3, T>
 {
-    union
+    T x{};
+    T y{};
+    T z{};
+
+    constexpr Vec() = default;
+    constexpr explicit Vec(T scalar) : x(scalar), y(scalar), z(scalar) {}
+    constexpr Vec(T vx, T vy, T vz) : x(vx), y(vy), z(vz) {}
+    constexpr Vec(const Vec<2, T>& vxy, T vz) : x(vxy.x), y(vxy.y), z(vz) {}
+
+    constexpr const T& operator[](usize i) const
     {
-        T elements[3];
-
-        //? position
-        struct
-        {
-            T x;
-            T y;
-            T z;
-        };
-
-        //? color coordinate
-        struct
-        {
-            T r;
-            T g;
-            T b;
-        };
-
-        //? texture coordinate
-        struct
-        {
-            T s;
-            T t;
-            T p;
-        };
-        struct
-        {
-            Vec<2, T> xy;
-        };
-        struct
-        {
-            Vec<2, T> yz;
-        };
-    };
-
-    //? common used
-    static constexpr Vec<3, T> up()         { return Vec(T(0), T(1), T(0)); }
-    static constexpr Vec<3, T> down()       { return Vec(T(0), T(-1), T(0)); }
-    static constexpr Vec<3, T> left()       { return Vec(T(-1), T(0), T(0)); }
-    static constexpr Vec<3, T> right()      { return Vec(T(1), T(0), T(0)); }
-    static constexpr Vec<3, T> forward()    { return Vec(T(0), T(0), T(-1)); }
-    static constexpr Vec<3, T> back()       { return Vec(T(0), T(0), T(1)); }
-
-    Vec()
-    {
-        for (size_t i = 3; i--; elements[i] = T())
-            ;
+        MOON_ASSERT(i < 3, "Vec3 index out of range");
+        return i == 0 ? x : (i == 1 ? y : z);
     }
 
-    Vec(T value)
-    {
-        for (size_t i = 0; i < 3; ++i)
-        {
-            elements[i] = value;
-        }
-    }
+    constexpr T& operator[](usize i) { return const_cast<T&>(std::as_const(*this)[i]); }
 
-    constexpr T* begin() { return elements; }
-    constexpr T* end() { return elements + 3; }
+    constexpr T* data() { return &x; }
+    constexpr const T* data() const { return &x; }
 
-    constexpr const T* begin() const { return elements; }
-    constexpr const T* end() const { return elements + 3; }
+    // Swizzles
+    constexpr Vec<2, T> xy() const { return {x, y}; }
 
-    Vec(std::initializer_list<T> args)
-    {
-        MOON_ASSERT(args.size() <= 3, "Too many arguments!");
-        int index = 0;
-        for (auto begin = args.begin(); begin != args.end(); ++begin)
-        {
-            elements[index++] = *begin;
-        }
-    }
-
-    Vec(T x, T y, T z)
-    {
-        elements[0] = x;
-        elements[1] = y;
-        elements[2] = z;
-    }
-
-    Vec(const Vec<2, T>& vector, T z)
-    {
-        elements[0] = vector.x;
-        elements[1] = vector.y;
-        elements[2] = z;
-    }
-
-    Vec(T x, const Vec<2, T>& vector)
-    {
-        elements[0] = x;
-        elements[1] = vector.x;
-        elements[2] = vector.y;
-    }
-
-    T& operator[](const size_t index)
-    {
-        MOON_ASSERT(index < 3, "Index out of range!");
-        return elements[index];
-    }
-
-    const T& operator[](const size_t index) const
-    {
-        MOON_ASSERT(index < 3, "Index out of range!");
-        return elements[index];
-    }
+    // Directions. Moonshine uses a right-handed coordinate system like OpenGL:
+    // +X is right, +Y is up and the camera looks along -Z (forward).
+    static constexpr Vec right() { return {T(1), T(0), T(0)}; }
+    static constexpr Vec left() { return {T(-1), T(0), T(0)}; }
+    static constexpr Vec up() { return {T(0), T(1), T(0)}; }
+    static constexpr Vec down() { return {T(0), T(-1), T(0)}; }
+    static constexpr Vec forward() { return {T(0), T(0), T(-1)}; }
+    static constexpr Vec back() { return {T(0), T(0), T(1)}; }
 };
 
 template <typename T> struct Vec<4, T>
 {
-    union
+    T x{};
+    T y{};
+    T z{};
+    T w{};
+
+    constexpr Vec() = default;
+    constexpr explicit Vec(T scalar) : x(scalar), y(scalar), z(scalar), w(scalar) {}
+    constexpr Vec(T vx, T vy, T vz, T vw) : x(vx), y(vy), z(vz), w(vw) {}
+    constexpr Vec(const Vec<3, T>& vxyz, T vw) : x(vxyz.x), y(vxyz.y), z(vxyz.z), w(vw) {}
+    constexpr Vec(const Vec<2, T>& vxy, const Vec<2, T>& vzw) : x(vxy.x), y(vxy.y), z(vzw.x), w(vzw.y) {}
+
+    constexpr const T& operator[](usize i) const
     {
-        T elements[4];
-
-        // position
-        struct
-        {
-            T x;
-            T y;
-            T z;
-            T w;
-        };
-
-        // color coordinate
-        struct
-        {
-            T r;
-            T g;
-            T b;
-            T a;
-        };
-
-        // texture coordinate
-        struct
-        {
-            T s;
-            T t;
-            T p;
-        };
-        struct
-        {
-            Vec<2, T> xy;
-        };
-        struct
-        {
-            Vec<2, T> yz;
-        };
-        struct
-        {
-            Vec<3, T> xyz;
-        };
-        struct
-        {
-            Vec<3, T> rgb;
-        };
-        struct
-        {
-            Vec<3, T> stp;
-        };
-    };
-
-    Vec()
-    {
-        for (size_t i = 4; i--; elements[i] = T())
-            ;
+        MOON_ASSERT(i < 4, "Vec4 index out of range");
+        return i == 0 ? x : (i == 1 ? y : (i == 2 ? z : w));
     }
 
-    Vec(T value)
-    {
-        for (size_t i = 0; i < 4; ++i)
-        {
-            elements[i] = value;
-        }
-    }
+    constexpr T& operator[](usize i) { return const_cast<T&>(std::as_const(*this)[i]); }
 
-    constexpr T* begin() { return elements; }
-    constexpr T* end() { return elements + 3; }
+    constexpr T* data() { return &x; }
+    constexpr const T* data() const { return &x; }
 
-    constexpr const T* begin() const { return elements; }
-    constexpr const T* end() const { return elements + 3; }
-
-    Vec(std::initializer_list<T> args)
-    {
-        MOON_ASSERT(args.size() <= 4, "Too many arguments!");
-        int index = 0;
-        for (auto begin = args.begin(); begin != args.end(); ++begin)
-        {
-            elements[index++] = *begin;
-        }
-    }
-
-    Vec(T x, T y, T z, T w)
-    {
-        elements[0] = x;
-        elements[1] = y;
-        elements[2] = z;
-        elements[3] = w;
-    }
-
-    Vec(const Vec<2, T>& xy, const Vec<2, T>& zw)
-    {
-        elements[0] = xy.x;
-        elements[1] = xy.y;
-        elements[2] = zw.x;
-        elements[3] = zw.y;
-    }
-
-    Vec(const Vec<3, T>& xyz, T w)
-    {
-        elements[0] = xyz.x;
-        elements[1] = xyz.y;
-        elements[2] = xyz.z;
-        elements[3] = w;
-    }
-
-    T& operator[](const size_t index)
-    {
-        MOON_ASSERT(index < 4, "Index out of range!");
-        return elements[index];
-    }
-
-    const T& operator[](const size_t index) const
-    {
-        MOON_ASSERT(index < 4, "Index out of range!");
-        return elements[index];
-    }
+    // Swizzles
+    constexpr Vec<2, T> xy() const { return {x, y}; }
+    constexpr Vec<3, T> xyz() const { return {x, y, z}; }
 };
 
-using Vec2f = Vec<2, float>;
-using Vec3f = Vec<3, float>;
-using Vec3i = Vec<3, int>;
-using Vec4f = Vec<4, float>;
+namespace detail
+{
+// Builds a vector component by component: result[i] = f(i).
+template <usize N, typename T, typename F> constexpr Vec<N, T> build(F f)
+{
+    Vec<N, T> result;
+    for (usize i = 0; i < N; ++i)
+    {
+        result[i] = static_cast<T>(f(i));
+    }
+    return result;
+}
+} // namespace detail
+
+// Range-based for: for (f32& value : v) { ... }
+template <usize N, typename T> T* begin(Vec<N, T>& v)
+{
+    return v.data();
+}
+
+template <usize N, typename T> T* end(Vec<N, T>& v)
+{
+    return v.data() + N;
+}
+
+template <usize N, typename T> const T* begin(const Vec<N, T>& v)
+{
+    return v.data();
+}
+
+template <usize N, typename T> const T* end(const Vec<N, T>& v)
+{
+    return v.data() + N;
+}
+
+template <usize N, typename T> constexpr bool operator==(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    for (usize i = 0; i < N; ++i)
+    {
+        if (a[i] != b[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+template <usize N, typename T> constexpr Vec<N, T> operator-(const Vec<N, T>& v)
+{
+    return detail::build<N, T>([&](usize i) { return -v[i]; });
+}
+
+template <usize N, typename T> constexpr Vec<N, T> operator+(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return detail::build<N, T>([&](usize i) { return a[i] + b[i]; });
+}
+
+template <usize N, typename T> constexpr Vec<N, T> operator-(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return detail::build<N, T>([&](usize i) { return a[i] - b[i]; });
+}
+
+template <usize N, typename T> constexpr Vec<N, T> operator*(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return detail::build<N, T>([&](usize i) { return a[i] * b[i]; });
+}
+
+template <usize N, typename T> constexpr Vec<N, T> operator/(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return detail::build<N, T>([&](usize i) { return a[i] / b[i]; });
+}
+
+// VECTOR AND SCALAR
+template <usize N, typename T> constexpr Vec<N, T> operator*(const Vec<N, T>& v, std::type_identity_t<T> scalar)
+{
+    return detail::build<N, T>([&](usize i) { return v[i] * scalar; });
+}
+
+template <usize N, typename T> constexpr Vec<N, T> operator*(std::type_identity_t<T> scalar, const Vec<N, T>& v)
+{
+    return v * scalar;
+}
+
+template <usize N, typename T> constexpr Vec<N, T> operator/(const Vec<N, T>& v, std::type_identity_t<T> scalar)
+{
+    return detail::build<N, T>([&](usize i) { return v[i] / scalar; });
+}
+
+// --- Compound assignment ---
+
+template <usize N, typename T> constexpr Vec<N, T>& operator+=(Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return a = a + b;
+}
+
+template <usize N, typename T> constexpr Vec<N, T>& operator-=(Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return a = a - b;
+}
+
+template <usize N, typename T> constexpr Vec<N, T>& operator*=(Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return a = a * b;
+}
+
+template <usize N, typename T> constexpr Vec<N, T>& operator/=(Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return a = a / b;
+}
+
+template <usize N, typename T> constexpr Vec<N, T>& operator*=(Vec<N, T>& v, std::type_identity_t<T> scalar)
+{
+    return v = v * scalar;
+}
+
+template <usize N, typename T> constexpr Vec<N, T>& operator/=(Vec<N, T>& v, std::type_identity_t<T> scalar)
+{
+    return v = v / scalar;
+}
+
+template <usize N, typename T> constexpr T dot(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    T result{};
+    for (usize i = 0; i < N; ++i)
+    {
+        result += a[i] * b[i];
+    }
+    return result;
+}
+
+template <typename T> constexpr Vec<3, T> cross(const Vec<3, T>& a, const Vec<3, T>& b)
+{
+    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+}
+
+template <usize N, typename T> constexpr T lengthSquared(const Vec<N, T>& v)
+{
+    return dot(v, v);
+}
+
+template <usize N, std::floating_point T> T length(const Vec<N, T>& v)
+{
+    return std::sqrt(dot(v, v));
+}
+
+template <usize N, std::floating_point T> T distance(const Vec<N, T>& a, const Vec<N, T>& b)
+{
+    return length(b - a);
+}
+
+template <usize N, std::floating_point T> Vec<N, T> normalize(const Vec<N, T>& v)
+{
+    const T len = length(v);
+    MOON_ASSERT(len > T(0), "Cannot normalize a zero-length vector");
+    return v / len;
+}
+
+// Linear interpolation: t = 0 gives a, t = 1 gives b.
+template <usize N, std::floating_point T>
+constexpr Vec<N, T> lerp(const Vec<N, T>& a, const Vec<N, T>& b, std::type_identity_t<T> t)
+{
+    return a + (b - a) * t;
+}
+
+template <usize N, std::floating_point T>
+bool nearlyEqual(const Vec<N, T>& a, const Vec<N, T>& b, std::type_identity_t<T> epsilon = T(1e-5))
+{
+    for (usize i = 0; i < N; ++i)
+    {
+        if (!nearlyEqual(a[i], b[i], epsilon))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+using Vec2f = Vec<2, f32>;
+using Vec3f = Vec<3, f32>;
+using Vec4f = Vec<4, f32>;
+using Vec2i = Vec<2, i32>;
+using Vec3i = Vec<3, i32>;
+using Vec4i = Vec<4, i32>;
+
+// data(), begin() and end() rely on the components lying directly next to each other in memory.
+static_assert(sizeof(Vec2f) == 2 * sizeof(f32), "Vec2f must be tightly packed");
+static_assert(sizeof(Vec3f) == 3 * sizeof(f32), "Vec3f must be tightly packed");
+static_assert(sizeof(Vec4f) == 4 * sizeof(f32), "Vec4f must be tightly packed");
+static_assert(std::is_standard_layout_v<Vec4f>, "Vec4f must have standard layout");
+static_assert(std::is_trivially_copyable_v<Vec4f>, "Vec4f must be trivially copyable (memcpy into GPU buffers)");
 
 } // namespace moon::math
-#if defined(MOON_COMPILER_CLANG)
-    #pragma clang diagnostic pop
-#elif defined(MOON_COMPILER_MSVC)
-    #pragma warning(pop)
-#elif defined(MOON_COMPILER_GCC)
-    #pragma GCC diagnostic pop
-#endif
+
 #endif
