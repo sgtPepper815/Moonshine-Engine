@@ -5,6 +5,8 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <cstdlib>
+#include <format>
 
 namespace moon
 {
@@ -43,7 +45,7 @@ public:
     static void clear();
 
     static void setMinLevel(LOG_LEVEL level);
-    static bool isEnabled(LOG_LEVEL level) { return level >= s_minLevel; }
+    static bool isEnabled(LOG_LEVEL level) { return level == LOG_LEVEL_FATAL || level >= s_minLevel; }
 
 private:
     struct Entry
@@ -59,5 +61,31 @@ private:
 };
 
 } // namespace moon
+
+// Logs a message with std::format syntax, e.g. MOON_LOG_INFO(RENDER, "Loaded {} meshes", count).
+// The text is only formatted if the level is enabled.
+#define MOON_LOG(category, level, ...)                                                                                 \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        if (::moon::Log::isEnabled(level))                                                                             \
+        {                                                                                                              \
+            ::moon::Log::write(::moon::LOG_CATEGORY_##category, level, std::format(__VA_ARGS__));                      \
+        }                                                                                                              \
+    } while (0)
+
+#define MOON_LOG_TRACE(category, ...) MOON_LOG(category, ::moon::LOG_LEVEL_TRACE, __VA_ARGS__)
+#define MOON_LOG_DEBUG(category, ...) MOON_LOG(category, ::moon::LOG_LEVEL_DEBUG, __VA_ARGS__)
+#define MOON_LOG_INFO(category, ...) MOON_LOG(category, ::moon::LOG_LEVEL_INFO, __VA_ARGS__)
+#define MOON_LOG_WARNING(category, ...) MOON_LOG(category, ::moon::LOG_LEVEL_WARNING, __VA_ARGS__)
+#define MOON_LOG_ERROR(category, ...) MOON_LOG(category, ::moon::LOG_LEVEL_ERROR, __VA_ARGS__)
+
+// Logs the message, stops in the debugger and ends the program. Always active.
+#define MOON_LOG_FATAL(category, ...)                                                                                  \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        ::moon::Log::write(::moon::LOG_CATEGORY_##category, ::moon::LOG_LEVEL_FATAL, std::format(__VA_ARGS__));        \
+        MOON_DEBUG_BREAK();                                                                                            \
+        std::abort();                                                                                                  \
+    } while (0)
 
 #endif
