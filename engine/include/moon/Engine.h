@@ -1,4 +1,5 @@
 #pragma once
+#include <moon/Application.h>
 #include <moon/Core.h>
 
 namespace moon
@@ -12,4 +13,15 @@ const char* getBuildConfig();
 void printHello();
 const char* getPlatformName();
 const char* getCompilerName();
+
+class Engine
+{
+public:
+    int run(Application& app);
+
+private:
+    int init();
+    void shutdown();
+};
+
 } // namespace moon

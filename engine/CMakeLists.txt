@@ -12,7 +12,7 @@ add_library(MoonEngine STATIC
     include/moon/math/common.h
      
     
-    include/moon/utility/Logger.h  "include/moon/math/common.h")
+    include/moon/utility/Logger.h  "include/moon/math/common.h" "include/moon/Application.h")
 
 add_library(moon::engine ALIAS MoonEngine)
 

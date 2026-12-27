@@ -1,6 +1,8 @@
 #include "pch.h"
 
+#include <chrono>
 #include <moon/Engine.h>
+#include <moon/utility/Logger.h>
 
 namespace moon
 {
@@ -31,7 +33,7 @@ void printHello()
 const char* getPlatformName()
 {
 #if defined(MOON_PLATFORM_WINDOWS)
-    return "Windows";                     
+    return "Windows";
 #elif defined(MOON_PLATFORM_LINUX)
     return "Linux";
 #endif
@@ -47,4 +49,40 @@ const char* getCompilerName()
     return "GCC";
 #endif
 }
+
+int Engine::init()
+{
+    MOON_LOG_INFO(CORE, "Initializing..");
+    return 0;
+}
+
+void Engine::shutdown()
+{
+    MOON_LOG_INFO(CORE, "Shutting down..");
+}
+
+int Engine::run(Application& app)
+{
+    if (init() != 0)
+    {
+        MOON_LOG_ERROR(CORE, "Could not initialize engine");
+        return 1;
+    }
+
+    app.onInit();
+
+    auto lastTime = std::chrono::steady_clock::now();
+    while (app.isRunning())
+    {
+        const auto now = std::chrono::steady_clock::now();
+        const f64 deltaTime = std::chrono::duration<f64>(now - lastTime).count();
+        lastTime = now;
+        app.onUpdate(deltaTime);
+    }
+
+    app.onShutdown();
+    shutdown();
+    return 0;
+}
+
 } // namespace moon
