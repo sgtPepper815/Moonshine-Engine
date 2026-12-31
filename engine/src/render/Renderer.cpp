@@ -20,6 +20,11 @@ Color getClearColor()
     return clearColor;
 }
 
+void setViewport(u32 width, u32 height)
+{
+    glViewport(0, 0, static_cast<GLsizei>(width), static_cast<GLsizei>(height));
+}
+
 void clear()
 {
     glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);

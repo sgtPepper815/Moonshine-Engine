@@ -16,6 +16,9 @@ struct Color
 void setClearColor(const Color& color);
 Color getClearColor();
 
+// Area of the window that is drawn to, in pixels. The engine updates it when the window is resized.
+void setViewport(u32 width, u32 height);
+
 // Clears the back buffer with the clear color. The engine does this before every onUpdate.
 void clear();
 

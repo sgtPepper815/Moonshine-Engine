@@ -90,30 +90,16 @@ GLsizei nameLength(std::string_view name)
     return static_cast<GLsizei>(std::min(name.size(), kMaxNameLength - 1));
 }
 
-GLenum toGlIdentifier(renderer::GPU_OBJECT type)
+GLenum toGlIdentifier(internal::GPU_OBJECT type)
 {
     switch (type)
     {
-    case renderer::GPU_OBJECT::BUFFER:
+    case internal::GPU_OBJECT::BUFFER:
         return GL_BUFFER;
-    case renderer::GPU_OBJECT::SHADER:
-        return GL_SHADER;
-    case renderer::GPU_OBJECT::PROGRAM:
+    case internal::GPU_OBJECT::PROGRAM:
         return GL_PROGRAM;
-    case renderer::GPU_OBJECT::VERTEX_ARRAY:
+    case internal::GPU_OBJECT::VERTEX_ARRAY:
         return GL_VERTEX_ARRAY;
-    case renderer::GPU_OBJECT::TEXTURE:
-        return GL_TEXTURE;
-    case renderer::GPU_OBJECT::SAMPLER:
-        return GL_SAMPLER;
-    case renderer::GPU_OBJECT::FRAMEBUFFER:
-        return GL_FRAMEBUFFER;
-    case renderer::GPU_OBJECT::RENDERBUFFER:
-        return GL_RENDERBUFFER;
-    case renderer::GPU_OBJECT::QUERY:
-        return GL_QUERY;
-    case renderer::GPU_OBJECT::PROGRAM_PIPELINE:
-        return GL_PROGRAM_PIPELINE;
     }
     return GL_NONE;
 }
@@ -135,7 +121,7 @@ void enableGlDebugOutput()
 }
 } // namespace internal
 
-namespace renderer
+namespace internal
 {
 // The function pointers are null as long as OpenGL is not loaded.
 void setObjectLabel([[maybe_unused]] GPU_OBJECT type, [[maybe_unused]] u32 id,
@@ -150,7 +136,10 @@ void setObjectLabel([[maybe_unused]] GPU_OBJECT type, [[maybe_unused]] u32 id,
     }
 #endif
 }
+} // namespace internal
 
+namespace renderer
+{
 void pushDebugGroup([[maybe_unused]] std::string_view name)
 {
 #if !defined(MOON_DIST)

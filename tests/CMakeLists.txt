@@ -3,7 +3,9 @@ add_executable(MoonTests
 	EngineTests.cpp 
 	CoreTests.cpp
 	AssertTests.cpp
-	LogTests.cpp)
+	LogTests.cpp
+	ShaderTests.cpp
+	ResourceTests.cpp)
 
 target_link_libraries(MoonTests PRIVATE moon::engine doctest::doctest)
 MOON_SET_WARNINGS(MoonTests)

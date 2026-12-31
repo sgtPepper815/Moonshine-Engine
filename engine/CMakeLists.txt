@@ -4,6 +4,10 @@ add_library(MoonEngine STATIC
     src/render/GlContext.cpp
     src/render/GlDebug.cpp
     src/render/Renderer.cpp
+    src/render/Shader.cpp
+    src/render/ShaderSource.cpp
+    src/render/Resources.cpp
+    src/render/VertexLayout.cpp
     include/moon/utility/Logger.cpp
 
     include/moon/Engine.h 
@@ -19,6 +23,13 @@ add_library(MoonEngine STATIC
     include/moon/platform/Window.h
     include/moon/render/Renderer.h
     include/moon/render/Debug.h
+    include/moon/render/Shader.h
+    include/moon/render/ShaderSource.h
+    include/moon/utility/StringID.h
+    include/moon/utility/HandlePool.h
+    include/moon/render/Resources.h
+    include/moon/render/VertexLayout.h
+    src/render/ResourcesInternal.h
     src/render/GlContext.h
     src/render/GlDebug.h)
 

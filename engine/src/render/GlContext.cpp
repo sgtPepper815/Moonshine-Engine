@@ -2,6 +2,7 @@
 
 #include "render/GlContext.h"
 #include "render/GlDebug.h"
+#include "render/ResourcesInternal.h"
 
 #include <glad/gl.h>
 #include <moon/utility/Logger.h>
@@ -10,6 +11,8 @@ namespace moon::internal
 {
 namespace
 {
+bool contextAlive = false;
+
 const char* getGlString(GLenum name)
 {
     const GLubyte* text = glGetString(name);
@@ -39,7 +42,22 @@ bool initOpenGL(GlProcLoader loader)
     }
 
     enableGlDebugOutput();
+    contextAlive = true;
     return true;
+}
+
+void shutdownOpenGL()
+{
+    if (contextAlive)
+    {
+        destroyAllResources();
+    }
+    contextAlive = false;
+}
+
+bool isOpenGLAlive()
+{
+    return contextAlive;
 }
 
 } // namespace moon::internal

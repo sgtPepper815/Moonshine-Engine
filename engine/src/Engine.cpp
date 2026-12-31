@@ -108,7 +108,15 @@ int Engine::run(Application& app, const WindowDesc& windowDesc)
         return 1;
     }
 
-    window->setEventCallback([&app](const WindowEvent& event) { dispatchEvent(app, event); });
+    window->setEventCallback(
+        [&app](const WindowEvent& event)
+        {
+            if (event.type == WINDOW_EVENT::RESIZE)
+            {
+                renderer::setViewport(event.width, event.height);
+            }
+            dispatchEvent(app, event);
+        });
     return runLoop(app, window.get());
 }
 

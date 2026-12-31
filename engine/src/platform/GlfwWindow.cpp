@@ -48,6 +48,7 @@ public:
 
     ~GlfwWindow() override
     {
+        internal::shutdownOpenGL();
         glfwDestroyWindow(m_handle);
         --windowCount;
         releaseGlfw();
