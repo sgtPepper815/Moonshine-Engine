@@ -65,9 +65,13 @@ public:
     {
         for (u32 index = 0; index < static_cast<u32>(m_slots.size()); ++index)
         {
-            if (m_slots[index].value)
+            if (!m_slots[index].value)
             {
-                destroy(*release(index));
+                continue;
+            }
+            if (std::optional<T> value = release(index))
+            {
+                destroy(*value);
             }
         }
     }
