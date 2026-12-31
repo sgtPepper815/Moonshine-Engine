@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <moon/Engine.h>
+#include <moon/render/Debug.h>
 #include <moon/render/Renderer.h>
 #include <moon/utility/Logger.h>
 
@@ -133,9 +134,13 @@ int Engine::runLoop(Application& app, Window* window)
 
         if (window != nullptr)
         {
+            MOON_GPU_SCOPE("Clear");
             renderer::clear();
         }
-        app.onUpdate(deltaTime);
+        {
+            MOON_GPU_SCOPE("Application update");
+            app.onUpdate(deltaTime);
+        }
 
         if (window != nullptr)
         {

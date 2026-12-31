@@ -1,6 +1,7 @@
 #include "pch.h"
 
 #include "render/GlContext.h"
+#include "render/GlDebug.h"
 
 #include <glad/gl.h>
 #include <moon/utility/Logger.h>
@@ -37,6 +38,7 @@ bool initOpenGL(GlProcLoader loader)
         return false;
     }
 
+    enableGlDebugOutput();
     return true;
 }
 

@@ -108,6 +108,10 @@ GLFWwindow* createGlWindow(int width, int height, const char* title, GLFWmonitor
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
+#if defined(MOON_DEBUG)
+    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
+#endif
+
     // A failing 4.6 request is expected on some systems, so don't report it as an error.
     glfwSetErrorCallback(nullptr);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);

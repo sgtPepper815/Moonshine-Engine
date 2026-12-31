@@ -2,6 +2,7 @@ add_library(MoonEngine STATIC
     src/Engine.cpp 
     src/Assert.cpp 
     src/render/GlContext.cpp
+    src/render/GlDebug.cpp
     src/render/Renderer.cpp
     include/moon/utility/Logger.cpp
 
@@ -17,7 +18,9 @@ add_library(MoonEngine STATIC
     include/moon/utility/Logger.h  "include/moon/math/common.h" "include/moon/Application.h"
     include/moon/platform/Window.h
     include/moon/render/Renderer.h
-    src/render/GlContext.h)
+    include/moon/render/Debug.h
+    src/render/GlContext.h
+    src/render/GlDebug.h)
 
 add_library(moon::engine ALIAS MoonEngine)
 
