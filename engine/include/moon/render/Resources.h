@@ -58,22 +58,22 @@ struct BufferDesc
     const void* data = nullptr;  // optional initial content of size bytes
     BUFFER_USAGE usage = BUFFER_USAGE::STATIC;
     INDEX_TYPE indexType = INDEX_TYPE::U32; // only for index buffers
-    std::string_view label;                 // shows up in RenderDoc
+    std::string_view label = {};            // shows up in RenderDoc
 };
 
 struct VertexStream
 {
-    BufferHandle buffer;
-    VertexLayout layout;
+    BufferHandle buffer = {};
+    VertexLayout layout = {};
     u32 instanceDivisor = 0; // 0: advances per vertex, 1: per instance
 };
 
 struct VertexArrayDesc
 {
     // Shader locations are numbered through all attributes of all streams, starting at 0.
-    std::vector<VertexStream> streams;
-    BufferHandle indexBuffer; // optional
-    std::string_view label;
+    std::vector<VertexStream> streams = {};
+    BufferHandle indexBuffer = {}; // optional
+    std::string_view label = {};
 };
 
 // The create functions log the reason and return an invalid handle on failure.
