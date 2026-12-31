@@ -1,6 +1,8 @@
 add_library(MoonEngine STATIC 
     src/Engine.cpp 
     src/Assert.cpp 
+    src/render/GlContext.cpp
+    src/render/Renderer.cpp
     include/moon/utility/Logger.cpp
 
     include/moon/Engine.h 
@@ -12,7 +14,10 @@ add_library(MoonEngine STATIC
     include/moon/math/common.h
      
     
-    include/moon/utility/Logger.h  "include/moon/math/common.h" "include/moon/Application.h")
+    include/moon/utility/Logger.h  "include/moon/math/common.h" "include/moon/Application.h"
+    include/moon/platform/Window.h
+    include/moon/render/Renderer.h
+    src/render/GlContext.h)
 
 add_library(moon::engine ALIAS MoonEngine)
 
@@ -33,3 +38,15 @@ target_compile_definitions(MoonEngine
 target_precompile_headers(MoonEngine PRIVATE src/pch.h)
 
 moon_set_warnings(MoonEngine)
+
+# Platform layer. A separate target, so that GLFW's include directories are not visible
+# to the rest of the engine or to anything that links against it.
+add_library(MoonPlatform OBJECT src/platform/GlfwWindow.cpp)
+target_include_directories(MoonPlatform PRIVATE $<TARGET_PROPERTY:MoonEngine,INTERFACE_INCLUDE_DIRECTORIES> src)
+target_compile_definitions(MoonPlatform PRIVATE
+    $<TARGET_PROPERTY:MoonEngine,INTERFACE_COMPILE_DEFINITIONS>
+    GLFW_INCLUDE_NONE)
+target_link_libraries(MoonPlatform PRIVATE glfw)
+moon_set_warnings(MoonPlatform)
+
+target_link_libraries(MoonEngine PRIVATE MoonPlatform glad::glad)

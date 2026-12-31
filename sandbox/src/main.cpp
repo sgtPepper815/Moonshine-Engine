@@ -33,26 +33,24 @@ public:
         std::cout << result << '\n';
     }
 
-    void onUpdate(f64 deltaTime) override
-    {
-        ++m_frame;
-        MOON_LOG_TRACE(GAME, "Frame {} ({:.3f} ms)", m_frame, deltaTime * 1000.0);
+    void onWindowResize(u32 width, u32 height) override { MOON_LOG_INFO(GAME, "Resized to {}x{}", width, height); }
 
-        if (m_frame >= 3)
-        {
-            quit();
-        }
+    void onWindowFocus(bool focused) override { MOON_LOG_INFO(GAME, "Focus {}", focused ? "gained" : "lost"); }
+
+    bool onWindowClose() override
+    {
+        MOON_LOG_INFO(GAME, "Close requested");
+        return true;
     }
 
     void onShutdown() override { MOON_LOG_INFO(GAME, "Sandbox shutting down"); }
-
-private:
-    u32 m_frame = 0;
 };
 
 int main()
 {
     SandboxApp app;
     moon::Engine engine;
-    return engine.run(app);
+    const WindowDesc windowDesc{
+        .title = "Moonshine Sandbox", .width = 1280, .height = 720, .fullscreen = false, .vsync = true};
+    return engine.run(app, windowDesc);
 }
